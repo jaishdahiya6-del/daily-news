@@ -2,7 +2,7 @@ name: Daily Activity Update
 
 on:
   schedule:
-    - cron: '30 14 * * *' # ~8:00 PM IST
+    - cron: '30 14 * * *' # Har roz raat ~8:00 PM IST
   workflow_dispatch:
 
 permissions:
