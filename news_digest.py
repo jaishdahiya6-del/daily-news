@@ -2,6 +2,7 @@
 
 Required env vars:  GMAIL_USER, GMAIL_APP_PASSWORD
 Optional env var:   MAIL_TO (defaults to GMAIL_USER)
+Scheduled run:      09:00 AM IST (03:30 UTC) via GitHub Actions cron
 """
 import os
 import sys
@@ -16,6 +17,7 @@ from email.mime.multipart import MIMEMultipart
 
 CATEGORIES = ["Business", "Technology", "World", "US", "Sports", "Science", "Health", "Entertainment"]
 PER_CAT = 5
+SCHEDULE_IST = "09:00"  # 03:30 UTC in GitHub Actions cron ('30 3 * * *')
 
 
 def fetch_news(retries=3):
@@ -112,6 +114,9 @@ def send_email(body_html):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--schedule":
+        print(f"Scheduled IST: {SCHEDULE_IST} (UTC cron: 30 3 * * *)")
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[1] == "--preview":  # python news_digest.py --preview sample.json
         with open(sys.argv[2], encoding="utf-8") as f:
             data = json.load(f)
