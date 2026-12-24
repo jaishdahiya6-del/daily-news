@@ -1,0 +1,25 @@
+name: Daily Activity Update
+
+on:
+  schedule:
+    - cron: '30 14 * * *' # ~8:00 PM IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update activity log
+        run: |
+          mkdir -p logs
+          date -u +"%Y-%m-%d %H:%M:%S UTC" >> logs/activity.log
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add logs/activity.log
+          git commit -m "chore: daily activity update" || exit 0
+          git push
